@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Belajar Bahasa Indonesia — UTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e11;
+    --surface: #18161c;
+    --surface2: #221f28;
+    --border: #2e2a38;
+    --accent: #c8a96e;
+    --accent2: #7c6ee0;
+    --accent3: #4eb89b;
+    --text: #e8e4f0;
+    --text-muted: #8a8199;
+    --text-dim: #5a5570;
+    --red: #e06e6e;
+    --green: #6ec89e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* ---- SIDEBAR ---- */
+  #sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+
+  .sidebar-header p {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  nav { padding: 12px 0; }
+
+  .nav-group { margin-bottom: 4px; }
+
+  .nav-group-label {
+    font-size: 0.62rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 24px 4px;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 24px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    line-height: 1.3;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--text);
+    background: var(--surface2);
+    border-left-color: var(--accent);
+  }
+
+  nav a .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    min-width: 20px;
+  }
+
+  /* ---- MAIN ---- */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+  }
+
+  .page-hero {
+    background: linear-gradient(135deg, #1a1725 0%, #0f1a24 50%, #1a1020 100%);
+    padding: 64px 60px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: 'BI';
+    position: absolute;
+    right: -20px;
+    top: -30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    font-weight: 900;
+    color: rgba(200, 169, 110, 0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.1;
+    max-width: 600px;
+  }
+
+  .page-hero p {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 540px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+    border: 1px solid;
+  }
+
+  .badge-gold { border-color: var(--accent); color: var(--accent); }
+  .badge-purple { border-color: var(--accent2); color: var(--accent2); }
+  .badge-teal { border-color: var(--accent3); color: var(--accent3); }
+
+  /* ---- CONTENT SECTIONS ---- */
+  .section {
+    padding: 52px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 32px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 20px 0 8px;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  p { margin-bottom: 12px; color: var(--text); }
+
+  ul, ol {
+    margin: 10px 0 14px 20px;
+    color: var(--text);
+  }
+
+  li { margin-bottom: 5px; }
+
+  /* ---- CARDS & BOXES ---- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .card-accent {
+    border-left: 3px solid var(--accent);
+  }
+
+  .card-purple {
+    border-left: 3px solid var(--accent2);
+    background: #1a1730;
+  }
+
+  .card-teal {
+    border-left: 3px solid var(--accent3);
+    background: #121e1d;
+  }
+
+  .card-red {
+    border-left: 3px solid var(--red);
+    background: #1e1212;
+  }
+
+  .card-green {
+    border-left: 3px solid var(--green);
+    background: #121e16;
+  }
+
+  .card h4 { margin-top: 0; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ---- SOAL / TUGAS BOXES ---- */
+  .task-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .task-header {
+    background: var(--surface2);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .task-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent);
+    min-width: 32px;
+  }
+
+  .task-header h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+  }
+
+  .task-body { padding: 20px; }
+
+  .original-text {
+    background: #1a1010;
+    border-left: 3px solid var(--red);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    color: #d4b5b5;
+    font-style: italic;
+  }
+
+  .original-text strong {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  .corrected-text {
+    background: #101a12;
+    border-left: 3px solid var(--green);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #b5d4be;
+  }
+
+  .corrected-text strong { color: var(--green); }
+
+  .reason {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .reason strong { color: var(--accent); }
+
+  /* ---- TABLE ---- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 14px 0;
+  }
+
+  th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ---- TIMELINE ---- */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 16px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 7px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .timeline-item .year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .timeline-item p { margin-bottom: 0; }
+
+  /* ---- HIGHLIGHT / CALLOUT ---- */
+  .callout {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .callout-icon {
+    font-size: 1.2rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .callout-body { flex: 1; }
+  .callout-body p { margin-bottom: 0; font-size: 0.92rem; }
+  .callout-body strong { color: var(--accent); }
+
+  /* ---- UTS SECTION ---- */
+  .uts-item {
+    background: var(--surface);
+    border: 1px solid #2a3545;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .uts-header {
+    background: linear-gradient(90deg, #121e2a, #1a1a2a);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #2a3545;
+  }
+
+  .uts-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--accent2);
+    min-width: 36px;
+  }
+
+  .uts-header h4 {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #8891bb;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .uts-body { padding: 22px; }
+
+  .answer-box {
+    background: #0d1520;
+    border: 1px solid #1e3050;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-top: 14px;
+  }
+
+  .answer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* ---- CODE / MONO ---- */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: var(--accent3);
+  }
+
+  /* ---- SCROLL BEHAVIOR ---- */
+  html { scroll-behavior: smooth; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    #sidebar { width: 100%; height: auto; position: relative; }
+    .section, .page-hero { padding: 32px 24px; }
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    margin: 2px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* ---- SOAL BOX ---- */
+  .soal-box {
+    background: #13111a;
+    border: 1px solid #3a3550;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+
+  .soal-box-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #3a3550;
+  }
+
+  .soal-box-header .soal-icon {
+    font-size: 1.1rem;
+  }
+
+  .soal-box-header h4 {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  .soal-box p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .soal-box p:last-child { margin-bottom: 0; }
+
+  .soal-box ol {
+    margin: 8px 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .soal-box ol li { margin-bottom: 6px; line-height: 1.6; }
+
+  .soal-box .soal-sub {
+    margin-left: 14px;
+    font-size: 0.88rem;
+    color: #6a6385;
+    margin-top: 4px;
+  }
+
+  /* ---- VERIFIKASI BADGE ---- */
+  .eyd-verified-banner {
+    background: linear-gradient(90deg, #0d1f14, #111a10);
+    border: 1px solid #2a4a32;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .eyd-verified-banner .eyd-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .eyd-verified-banner .eyd-text { flex: 1; }
+
+  .eyd-verified-banner .eyd-text strong {
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .eyd-verified-banner .eyd-text p {
+    font-size: 0.84rem;
+    color: #7aad8a;
+    margin: 0;
+  }
+
+  .eyd-badge-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #0d1f14;
+    border: 1px solid #2a4a32;
+    border-radius: 100px;
+    padding: 3px 12px;
+    font-size: 0.68rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    letter-spacing: 0.06em;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+  }
+
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .pertemuan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <h1>Bahasa Indonesia<br>Panduan UTS</h1>
+    <p>7 pertemuan + tugas + uts</p>
+  </div>
+  <nav>
+    <div class="nav-group">
+      <div class="nav-group-label">Materi Kuliah</div>
+      <a href="#p1"><span class="num">01</span>Sejarah, Kedudukan & Fungsi</a>
+      <a href="#p2"><span class="num">02</span>Ragam Bahasa</a>
+      <a href="#p3"><span class="num">03</span>Ragam Akademik</a>
+      <a href="#p4"><span class="num">04</span>Ejaan (EYD)</a>
+      <a href="#p5"><span class="num">05</span>Diksi</a>
+      <a href="#p6"><span class="num">06</span>Kalimat Efektif</a>
+      <a href="#p7"><span class="num">07</span>Paragraf</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Tugas</div>
+      <a href="#tugas1"><span class="num">T1</span>Kalimat Efektif</a>
+      <a href="#tugas2"><span class="num">T2</span>Pengembangan Paragraf</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Ujian</div>
+      <a href="#uts"><span class="num">★</span>UTS 2025 (Tahun Lalu)</a>
+    </div>
+  </nav>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1>Panduan Belajar<br>Bahasa Indonesia</h1>
+    <p>Ringkasan lengkap 7 pertemuan, jawaban tugas, dan pembahasan UTS tahun lalu. Semangat ujian! 🎯</p>
+    <div class="badge-row">
+      <span class="badge badge-gold">7 Pertemuan</span>
+      <span class="badge badge-purple">2 Tugas Terjawab</span>
+      <span class="badge badge-teal">UTS 2025 Dibahas</span>
+    </div>
+  </div>
+
+  <!-- ===================== PERTEMUAN 1 ===================== -->
+  <section class="section" id="p1">
+    <div class="pertemuan-badge">📚 Pertemuan 1</div>
+    <div class="section-label">Materi Pertama</div>
+    <h2 class="section-title">Sejarah, Kedudukan, dan Fungsi Bahasa Indonesia</h2>
+
+    <h3>1. Sejarah Bahasa Indonesia</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="year">Abad ke-7</div>
+        <p>Bahasa Melayu mulai dipergunakan di seluruh Nusantara sebagai <strong>bahasa kebudayaan</strong> (prasasti), <em>lingua franca</em>/bahasa perantara (perdagangan), dan bahasa resmi kerajaan dan keagamaan.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">1908–1917</div>
+        <p><strong>Balai Pustaka</strong> mulai menerbitkan karya-karya penyair asli Indonesia.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">28 Oktober 1928</div>
+        <p><strong>Sumpah Pemuda</strong> — menjadi bukti lahirnya bahasa Indonesia. Bahasa Indonesia telah digunakan dalam berbagai kegiatan politik prakemerdekaan, media cetak, media elektronik, dan kegiatan lainnya.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">18 Agustus 1945</div>
+        <p>Bahasa Indonesia diresmikan sebagai <strong>bahasa negara</strong> melalui UUD 1945 Pasal 36.</p>
+      </div>
+    </div>
+
+    <h3>2. Kedudukan Bahasa Indonesia</h3>
+    <div class="two-col">
+      <div class="card card-accent">
+        <h4>🏳️ Bahasa Nasional</h4>
+        <p><em>Berdasarkan Sumpah Pemuda, Butir Ketiga.</em></p>
+        <ol>
+          <li>Lambang kebanggaan nasional</li>
+          <li>Lambang identitas nasional</li>
+          <li>Alat pemersatu berbagai masyarakat yang berbeda latar belakang sosial budaya</li>
+          <li>Alat perhubungan antarbudaya dan antardaerah</li>
+        </ol>
+      </div>
+      <div class="card card-purple">
+        <h4>🏛️ Bahasa Negara</h4>
+        <p><em>Berdasarkan UUD 1945 Pasal 36.</em></p>
+        <ol>
+          <li>Bahasa resmi kenegaraan</li>
+          <li>Bahasa pengantar dalam dunia pendidikan</li>
+          <li>Alat perhubungan di tingkat nasional untuk kepentingan pembangunan dan pemerintahan</li>
+          <li>Alat pengembangan kebudayaan, ilmu pengetahuan, dan teknologi</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>3. Fungsi Bahasa Secara Umum</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Wadah Ekspresi</h4>
+        <p>Mengekspresikan warta, pikiran, dan perasaan dalam karya ilmiah, laporan penelitian, karya sastra, hingga media sosial.</p>
+      </div>
+      <div class="card">
+        <h4>Sarana Komunikasi</h4>
+        <p>Baik lisan maupun tulis.</p>
+      </div>
+      <div class="card">
+        <h4>Alat Integrasi Sosial</h4>
+        <p>Agar komunikatif dan dapat diterima oleh lawan bicara dari berbagai latar belakang.</p>
+      </div>
+      <div class="card">
+        <h4>Alat Kontrol Sosial</h4>
+        <p>Guna mengontrol tingkah laku manusia dalam berinteraksi.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><p><strong>Ingat:</strong> Kita perlu belajar bahasa Indonesia karena adanya penutur yang beragam, situasi tutur yang kerap tidak disikapi dengan baik, dan tersedianya banyak ruang digital — semua ini memerlukan <strong>norma dan kaidah berbahasa yang benar dan sesuai ragamnya</strong>.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== PERTEMUAN 2 ===================== -->
+  <section class="section" id="p2">
+    <div class="pertemuan-badge">📚 Pertemuan 2</div>
+    <div class="section-label">Materi Kedua</div>
+    <h2 class="section-title">Ragam Bahasa Indonesia</h2>
+
+    <div class="card card-accent">
+      <p><strong>Definisi Ragam Bahasa:</strong> Variasi bahasa yang muncul dikarenakan faktor-faktor yang melingkupi bahasa tersebut digunakan, seperti penutur dan petutur, situasi, tujuan, media, atau topik. Dicirikan adanya pembeda/kekhasan seperti warna suara, intonasi, gaya bahasa, kosakata, bentuk, atau pesan.</p>
+    </div>
+
+    <h3>Faktor Penyebab Ragam Bahasa</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>1️⃣ Penutur & Petutur</h4>
+        <p>Idiolek, dialek, usia, jenis kelamin, profesi, tingkat pendidikan, hubungan penutur & petutur.</p>
+      </div>
+      <div class="card">
+        <h4>2️⃣ Situasi</h4>
+        <p>Beku → Formal → Semiformal → Santai → Intim/Akrab.</p>
+      </div>
+      <div class="card">
+        <h4>3️⃣ Media / Sarana</h4>
+        <p>Ragam lisan (spontan, bantuan intonasi & gerak) vs. ragam tulis (terstruktur, harus eksplisit).</p>
+      </div>
+      <div class="card">
+        <h4>4️⃣ Penggunaan, Pesan, Topik</h4>
+        <p>Formal vs. informal; informatif, persuasif, deskriptif, naratif; ilmiah, teknologi, hukum, dsb.</p>
+      </div>
+    </div>
+
+    <h3>Rincian Ragam Berdasarkan Penutur</h3>
+
+    <div class="card">
+      <h4>Idiolek</h4>
+      <p>Variasi <em>unik</em> dari bahasa yang digunakan oleh <em>seorang individu</em>, mencakup pilihan kata, intonasi, tata bahasa, dan gaya bicara yang khas dan berbeda dari orang lain.</p>
+    </div>
+
+    <div class="card">
+      <h4>Dialek</h4>
+      <p>Variasi dari suatu bahasa yang digunakan oleh <em>sekelompok orang</em> dalam wilayah geografis atau kelompok sosial tertentu — mencakup perbedaan kosakata, tata bahasa, pengucapan, dan intonasi.</p>
+    </div>
+
+    <h3>Perbedaan Bahasa Lisan dan Tulis</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Aspek</th>
+          <th>Bahasa Lisan</th>
+          <th>Bahasa Tulis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Media</td>
+          <td>Suara (percakapan, pidato, telepon)</td>
+          <td>Tulisan (surat, email, artikel, buku)</td>
+        </tr>
+        <tr>
+          <td>Sifat</td>
+          <td>Spontan, tidak selalu terstruktur</td>
+          <td>Terstruktur, perlu perencanaan dan penyuntingan</td>
+        </tr>
+        <tr>
+          <td>Konteks</td>
+          <td>Dibantu ekspresi wajah, intonasi, gerak tubuh</td>
+          <td>Tidak ada bantuan ekspresi/intonasi; harus jelas dan eksplisit</td>
+        </tr>
+        <tr>
+          <td>Kejelasan</td>
+          <td>Bisa lebih cair karena ada klarifikasi real-time</td>
+          <td>Perlu hati-hati dalam pemilihan kata dan struktur kalimat</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== PERTEMUAN 3 ===================== -->
+  <section class="section" id="p3">
+    <div class="pertemuan-badge">📚 Pertemuan 3</div>
+    <div class="section-label">Materi Ketiga</div>
+    <h2 class="section-title">Bahasa Indonesia Ragam Akademik</h2>
+
+    <div class="card card-accent">
+      <h4>Definisi</h4>
+      <p>Bahasa ragam akademik adalah jenis bahasa yang digunakan dalam konteks akademik atau ilmiah, melibatkan kosakata, struktur kalimat, dan gaya penulisan yang <strong>formal, jelas, dan objektif</strong>. Digunakan dalam karya ilmiah, makalah, laporan penelitian, dan komunikasi formal di lingkungan akademik.</p>
+    </div>
+
+    <h3>Fungsi Bahasa Akademik</h3>
+    <ul>
+      <li><strong>Komunikasi Ide</strong> — Menyampaikan ide, temuan, dan argumen dengan jelas dan logis.</li>
+      <li><strong>Argumentasi</strong> — Mendukung klaim/hipotesis dengan bukti yang dapat diverifikasi.</li>
+      <li><strong>Penjelasan</strong> — Menjelaskan konsep kompleks agar dipahami pembaca akademik.</li>
+      <li><strong>Pembuktian</strong> — Menggunakan data dan referensi valid untuk membuktikan/menyanggah teori.</li>
+      <li><strong>Transmisi Pengetahuan</strong> — Mentransmisikan pengetahuan akademik kepada pembaca berkepentingan.</li>
+    </ul>
+
+    <h3>Karakteristik Bahasa Akademik</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Formal</h4>
+        <p>Menggunakan bahasa formal, <em>menghindari bahasa sehari-hari atau slang</em>.</p>
+      </div>
+      <div class="card card-teal">
+        <h4>Objektif ⭐</h4>
+        <p>Mengutamakan objektivitas — <em>menghindari opini pribadi atau bias</em>. Berdasarkan fakta, data, dan logika, bukan perasaan atau emosi.</p>
+        <p><strong>Tidak objektif:</strong> <em>"Menurut saya, penelitian ini sangat menarik."</em></p>
+        <p><strong>Objektif:</strong> <em>"Hasil penelitian menunjukkan korelasi positif antara X dan Y (r = 0,85)."</em></p>
+      </div>
+      <div class="card">
+        <h4>Tidak Multitafsir</h4>
+        <p>Mengutamakan kejelasan dengan struktur kalimat yang tepat dan logis.</p>
+      </div>
+      <div class="card">
+        <h4>Hemat & Ringkas</h4>
+        <p>Menghindari kata-kata yang tidak perlu atau mubazir.</p>
+      </div>
+      <div class="card">
+        <h4>Istilah Teknis</h4>
+        <p>Menggunakan istilah khusus yang relevan dengan bidang studi.</p>
+      </div>
+      <div class="card">
+        <h4>Konsisten</h4>
+        <p>Konsisten dalam penggunaan istilah, tanda baca, gaya penulisan, dan format referensi.</p>
+      </div>
+    </div>
+
+    <h3>Contoh Kata Teknis vs Kata Sehari-hari</h3>
+    <table>
+      <thead>
+        <tr><th>Bidang</th><th>Kata Sehari-hari</th><th>Kata Teknis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Kedokteran</td><td>Penebalan jaringan</td><td>Hiperplasia</td></tr>
+        <tr><td>Teknologi Informasi</td><td>Rangkaian langkah</td><td>Algoritma</td></tr>
+        <tr><td>Ekonomi</td><td>Respons terhadap harga</td><td>Elastisitas Permintaan</td></tr>
+        <tr><td>Fisika</td><td>Kekacauan</td><td>Entropi</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== PERTEMUAN 4 ===================== -->
+  <section class="section" id="p4">
+    <div class="pertemuan-badge">📚 Pertemuan 4</div>
+    <div class="section-label">Materi Keempat</div>
+    <h2 class="section-title">Ejaan Bahasa Indonesia (EYD)</h2>
+
+    <div class="card card-accent">
+      <h4>Definisi Ejaan</h4>
+      <p>Ejaan adalah <strong>kaidah yang mengatur pelambangan bunyi ujar, tata cara penulisan kata, penulisan kalimat, dan tanda bacanya</strong> — yaitu keseluruhan peraturan bagaimana menggambarkan lambang-lambang bunyi ujaran dan interrelasi antarlambang itu (pemisahannya, penggabungannya) dalam suatu bahasa.</p>
+    </div>
+
+    <div class="eyd-verified-banner">
+      <span class="eyd-icon">📜</span>
+      <div class="eyd-text">
+        <strong>Materi ini mengacu pada EYD Edisi V (2022) — Berlaku Resmi</strong>
+        <p>Seluruh kaidah ejaan dalam ringkasan ini bersumber dari <strong style="color:var(--green)">Ejaan Bahasa Indonesia yang Disempurnakan Edisi V</strong> — Keputusan Kepala Badan Pengembangan dan Pembinaan Bahasa Nomor 0424/I/BS.00.01/2022, ditetapkan 16 Agustus 2022. EYD ini menggantikan Pedoman Umum Ejaan Bahasa Indonesia (PUEBI) Nomor 0321/I/BS.00.00/2021 yang kini dicabut dan tidak berlaku.</p>
+      </div>
+    </div>
+
+    <h3>Fungsi Ejaan</h3>
+    <ol>
+      <li>Landasan pembakuan tata bahasa</li>
+      <li>Landasan pembakuan kosakata dan peristilahan</li>
+      <li>Alat penyaring masuknya unsur-unsur bahasa lain ke dalam bahasa Indonesia</li>
+      <li>Membantu pembaca dalam memahami informasi yang disampaikan penulis</li>
+    </ol>
+
+    <h3>Sejarah Perubahan Ejaan</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="year">1901 — Ejaan van Ophuijsen</div>
+        <p>Disusun oleh Charles A. van Ophuijsen, dibantu Nawawi Soetan Ma'moer dan Moehammad Taib Soetan Ibrahim. Menggunakan aksara Latin untuk bahasa Melayu. Ciri khas: <code>j→y</code>, <code>oe→u</code>, <code>dj→j</code>, <code>tj→c</code>, <code>sj→sy</code>, <code>ch→kh</code>.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">1947 — Ejaan Soewandi / Ejaan Republik</div>
+        <p>Diresmikan 19 Maret 1947. Perubahan: oe→u, kata ulang bisa angka 2, awalan di- dan kata depan di tidak dibedakan.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">1972 — EYD (Ejaan yang Disempurnakan)</div>
+        <p>Diresmikan 16 Agustus 1972 berdasarkan Keppres No. 57/1972. Perubahan huruf: <code>dj→j</code>, <code>j→y</code>, <code>nj→ny</code>, <code>sj→sy</code>, <code>tj→c</code>, <code>ch→kh</code>. Dibedakannya awalan <code>di-</code> (serangkai) dan kata depan <code>di</code> (terpisah). Kata ulang ditulis penuh.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2015 — EBI (Ejaan Bahasa Indonesia)</div>
+        <p>Berdasarkan Permendikbud No. 50/2015. Penambahan diftong <em>ei</em> (contoh: survei), penambahan klausul huruf miring untuk bahasa daerah/asing, dll.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2022 — EYD Edisi V (Berlaku sekarang)</div>
+        <p>Keputusan Kepala Badan Pengembangan dan Pembinaan Bahasa Nomor 0424/I/BS.00.01/2022. Mengatur: penggunaan huruf, penulisan kata, penggunaan tanda baca, penulisan unsur serapan. Tautan: <code>ejaan.kemdikbud.go.id</code></p>
+      </div>
+    </div>
+
+    <h3>Poin Penting EYD yang Sering Keluar</h3>
+
+    <div class="card card-purple">
+      <h4>Huruf Kapital — Poin Kritis</h4>
+      <ul>
+        <li>Huruf pertama awal kalimat → kapital</li>
+        <li>Nama orang (termasuk julukan): Amir Hamzah, Jenderal Kancil</li>
+        <li>Jabatan + nama orang atau pengganti nama: Presiden Joko Widodo, Gubernur Papua Barat</li>
+        <li>Nama geografi: Gunung Semeru, Danau Toba, Jalan Polonia</li>
+        <li>Nama hari, bulan, tahun: hari Jumat, bulan Agustus</li>
+        <li>Nama agama, Tuhan, kitab suci: Islam, Allah, Al-Qur'an</li>
+        <li><strong>Tidak kapital</strong> bila dipakai sebagai nama jenis: ikan mujair, 5 ampere, jeruk bali</li>
+      </ul>
+    </div>
+
+    <div class="card card-teal">
+      <h4>Tanda Hubung (-) — Penting!</h4>
+      <ul>
+        <li>Bentuk ulang: anak-anak, buku-buku</li>
+        <li>Huruf + angka: S-1, D-3, ke-2, tahun 2000-an</li>
+        <li>Huruf kapital + kata: non-Indonesia, anti-PKI</li>
+        <li>Menghubungkan tanggal: 11-11-2022</li>
+        <li><strong>Tidak pakai tanda hubung</strong> jika angka melambangkan jumlah huruf: BP2MI, P3K</li>
+      </ul>
+    </div>
+
+    <div class="card card-red">
+      <h4>Kesalahan Umum Ejaan</h4>
+      <ul>
+        <li><strong>Kata depan di</strong> (tempat) ditulis terpisah: <em>di sini, di kampus</em></li>
+        <li><strong>Awalan di-</strong> ditulis serangkai: <em>dibaca, dijual</em></li>
+        <li>Partikel <strong>pun</strong> ditulis terpisah kecuali sudah menjadi satu kata: <em>walaupun, meskipun, bagaimanapun</em></li>
+        <li>Bentuk ulang gabungan kata ulang unsur pertama: surat kabar → surat-surat kabar</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PERTEMUAN 5 ===================== -->
+  <section class="section" id="p5">
+    <div class="pertemuan-badge">📚 Pertemuan 5</div>
+    <div class="section-label">Materi Kelima</div>
+    <h2 class="section-title">Diksi (Pilihan Kata)</h2>
+
+    <div class="card card-accent">
+      <h4>Definisi Diksi</h4>
+      <p>Diksi adalah <strong>pilihan kata</strong> — memilih kata yang tepat untuk menyatakan sesuatu, sesuai dengan situasi dan tempat penggunaannya. Perbedaan pilihan kata dapat menimbulkan kesan dan efek komunikasi yang berbeda.</p>
+    </div>
+
+    <h3>Jenis-Jenis Makna</h3>
+    <div class="two-col">
+      <div class="card">
+        <h4>Makna Denotatif (Makna Konseptual)</h4>
+        <p>Makna dalam alam wajar secara <em>eksplisit</em>, makna yang sesuai dengan apa adanya — pengertian yang dikandung sebuah kata secara <strong>objektif</strong>.</p>
+        <p><em>Contoh:</em> <code>makan</code> = memasukkan sesuatu ke dalam mulut, dikunyah, dan ditelan.</p>
+      </div>
+      <div class="card card-purple">
+        <h4>Makna Konotatif (Makna Asosiatif)</h4>
+        <p>Makna yang timbul akibat sikap sosial, sikap pribadi, dan kriteria tambahan. Bersifat lebih profesional dan operasional. Tidak tetap (berubah dari zaman ke zaman).</p>
+        <p><em>Contoh:</em> <code>makan</code> = untung atau pukul. <code>kamar kecil</code> = jamban.</p>
+        <p><em>Contoh lain:</em> rumah → gedung/wisma/graha; mati → meninggal/wafat; tukang → ahli/juru.</p>
+      </div>
+    </div>
+
+    <h3>Sinonim</h3>
+    <div class="card">
+      <p>Dua kata atau lebih yang pada asasnya mempunyai <strong>makna yang sama, tetapi bentuknya berlainan</strong>. Kesinoniman tidak mutlak — hanya ada kesamaan/kemiripan. Berguna untuk mengalih-alihkan penggunaan kata agar kalimat tidak membosankan.</p>
+      <p><em>Contoh:</em> cerdas dan cerdik (bersinonim tapi tidak persis sama) | agung, besar, raya | cahaya, sinar | ilmu, pengetahuan.</p>
+    </div>
+
+    <h3>Kriteria Pemilihan Kata</h3>
+    <div class="card-grid">
+      <div class="card card-accent">
+        <h4>1. Ketepatan</h4>
+        <p>Kemampuan memilih kata yang dapat mengungkapkan gagasan secara tepat dan dapat diterima pembaca/pendengar secara tepat pula. Memahami perbedaan makna denotatif/konotatif dan kata-kata bersinonim.</p>
+      </div>
+      <div class="card card-teal">
+        <h4>2. Kecermatan</h4>
+        <p>Kemampuan memilih kata yang memang benar-benar <em>diperlukan</em>. Menghindari: (1) makna jamak ganda, (2) kata bersinonim/befungsi sama berganda, (3) makna kesalingan berganda.</p>
+      </div>
+      <div class="card card-purple">
+        <h4>3. Keserasian</h4>
+        <p>Kemampuan menggunakan kata yang sesuai dengan konteks. Faktor kebahasaan (hubungan makna antarkalimat) dan nonkebahasaan (situasi, lawan bicara, sarana).</p>
+      </div>
+    </div>
+
+    <h3>Diksi yang Sering Keliru</h3>
+    <table>
+      <thead>
+        <tr><th>Kata</th><th>Penggunaan yang Benar</th><th>Contoh</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>pukul / jam</td>
+          <td><strong>pukul</strong> = waktu | <strong>jam</strong> = jangka waktu</td>
+          <td>Kuliah dimulai <em>pukul</em> 08.00 | Perjalanan ditempuh selama dua <em>jam</em></td>
+        </tr>
+        <tr>
+          <td>dari / daripada</td>
+          <td><strong>dari</strong> = menunjukkan asal | <strong>daripada</strong> = membandingkan</td>
+          <td>Ia mendapat tugas <em>dari</em> atasan | Duduk lebih enak <em>daripada</em> berdiri</td>
+        </tr>
+        <tr>
+          <td>sesuatu / suatu</td>
+          <td><strong>sesuatu</strong> tidak diikuti kata benda | <strong>suatu</strong> harus diikuti kata benda</td>
+          <td>Ia mencari <em>sesuatu</em> | Pada <em>suatu</em> waktu ia datang</td>
+        </tr>
+        <tr>
+          <td>tiap-tiap / masing-masing</td>
+          <td><strong>tiap-tiap</strong> diikuti kata benda | <strong>masing-masing</strong> tidak diikuti kata benda</td>
+          <td><em>Tiap-tiap</em> kelompok terdiri atas dua orang | <em>Masing-masing</em> mengemukakan keberatannya</td>
+        </tr>
+        <tr>
+          <td>raya / besar / agung</td>
+          <td>Tidak dapat saling dipertukarkan</td>
+          <td>Masjid <em>raya</em> | Rumah <em>besar</em> | Hakim <em>agung</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Ungkapan Idiomatik</h3>
+    <div class="card">
+      <p>Konstruksi khas yang salah satu unsurnya tidak dapat dihilangkan atau diganti. Terdiri atas dua atau tiga kata.</p>
+      <table style="margin-top:10px">
+        <thead><tr><th>Salah</th><th>Benar</th></tr></thead>
+        <tbody>
+          <tr><td>disebabkan karena</td><td>disebabkan oleh</td></tr>
+          <tr><td>membicarakan tentang</td><td>berbicara tentang</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== PERTEMUAN 6 ===================== -->
+  <section class="section" id="p6">
+    <div class="pertemuan-badge">📚 Pertemuan 6</div>
+    <div class="section-label">Materi Keenam</div>
+    <h2 class="section-title">Kalimat Efektif</h2>
+
+    <div class="card card-accent">
+      <h4>Definisi</h4>
+      <p>Kalimat efektif adalah <strong>kalimat yang dapat memberikan efek kejelasan informasi</strong>. Kalimat efektif bukan berarti kalimat yang singkat — kehematan hanya salah satu cirinya. Kalimat panjang pun bisa efektif.</p>
+    </div>
+
+    <h3>4 Kriteria Kalimat Efektif</h3>
+
+    <!-- KELENGKAPAN -->
+    <div class="card card-purple">
+      <h4>1. Kelengkapan</h4>
+      <p>Kalimat efektif harus memiliki unsur <strong>lengkap (minimal S dan P)</strong> dan eksplisit.</p>
+      <p><strong>Tiga syarat kelengkapan:</strong></p>
+      <ul>
+        <li><strong>a. Subjek tidak didahului kata depan</strong> (dalam, dari, pada, kepada)
+          <br>❌ <em>"Dalam masyarakat Jawa mengenal sistem religi."</em>
+          <br>✅ <em>"Masyarakat Jawa mengenal sistem religi."</em></li>
+        <li><strong>b. Predikat kalimatnya jelas</strong> — kata yaitu ≠ ialah (yaitu untuk menjelaskan, bukan membentuk predikat)
+          <br>❌ <em>"Salah satu ciri logam yaitu akan memuai."</em>
+          <br>✅ <em>"Salah satu ciri logam ialah akan memuai."</em></li>
+        <li><strong>c. Bagian kalimat majemuk tidak dipenggal</strong> — kata karena, agar, meskipun adalah penghubung intrakalimat, tidak boleh memulai kalimat terpisah.</li>
+      </ul>
+    </div>
+
+    <!-- KESEJAJARAN -->
+    <div class="card card-teal">
+      <h4>2. Kesejajaran (Paralelisme)</h4>
+      <p>Kalimat efektif harus mengandung <strong>kesejajaran antara gagasan dan bentuk bahasa</strong>.</p>
+      <ul>
+        <li><strong>Kesejajaran bentuk:</strong> Jika satu unsur menggunakan kata kerja aktif, unsur lain pun harus aktif (atau sama-sama pasif).</li>
+        <li><strong>Kesejajaran makna:</strong> Subjek dan predikat harus logis berpasangan. ("pembangunan" → "dilaksanakan", bukan "dibangun")</li>
+        <li><strong>Kesejajaran bentuk dan makna:</strong> Hindari penumpukan gagasan. Tidak boleh ada "menurut…mengatakan bahwa" bersamaan.</li>
+      </ul>
+    </div>
+
+    <!-- KEHEMATAN -->
+    <div class="card card-accent">
+      <h4>3. Kehematan</h4>
+      <p>Menghilangkan bagian yang <strong>tidak diperlukan atau mubazir</strong>:</p>
+      <ul>
+        <li><strong>Penghilangan subjek ganda</strong>: Jika subjek anak kalimat dan induk kalimat sama, hilangkan salah satu.</li>
+        <li><strong>Penghilangan bentuk bersinonim</strong>: adalah merupakan ❌ | agar supaya ❌ | seperti misalnya ❌ | demi untuk ❌</li>
+        <li><strong>Penghilangan makna jamak ganda</strong>: para mahasiswa-mahasiswa ❌ (pilih salah satu)</li>
+      </ul>
+    </div>
+
+    <!-- KEVARIATIFAN -->
+    <div class="card card-red">
+      <h4>4. Kevariatifan</h4>
+      <p>Menggunakan variasi bentuk pengungkapan untuk <strong>menghindari kemonotonan</strong>:</p>
+      <ul>
+        <li><strong>Bentuk inversi</strong> — unsur penting diletakkan di awal kalimat.</li>
+        <li><strong>Bentuk pasif persona</strong> — "Akan saya laporkan masalah ini kepada dekan." (kata ganti persona dekat dengan kata kerja, tanpa sisipan)</li>
+        <li><strong>Aktif-pasif bergantian</strong></li>
+        <li><strong>Panjang-pendek bergantian</strong></li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body"><p><strong>Konjungsi Ganda yang Sering Salah:</strong> <code>karena…maka</code> ❌ | <code>walaupun/meskipun…tetapi</code> ❌ | <code>bukan…tetapi</code> ← <em>harusnya <code>bukan…melainkan</code></em> ✅ | <code>tidak…tetapi</code> ✅</p></div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><p><strong>Bukan vs. Tidak:</strong> <code>bukan</code> digunakan untuk menegasikan <em>kata benda/nomina</em>. <code>tidak</code> digunakan untuk menegasikan <em>kata kerja/kata sifat</em>. Pasangan <code>bukan</code> = <code>melainkan</code>. Pasangan <code>tidak</code> = <code>tetapi</code>.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== PERTEMUAN 7 ===================== -->
+  <section class="section" id="p7">
+    <div class="pertemuan-badge">📚 Pertemuan 7</div>
+    <div class="section-label">Materi Ketujuh</div>
+    <h2 class="section-title">Paragraf</h2>
+
+    <div class="card card-accent">
+      <h4>Definisi Paragraf</h4>
+      <p>Satuan bahasa yang mengemukakan <strong>sebuah pokok pikiran atau satu gagasan utama</strong> yang disampaikan dalam himpunan kalimat yang koherensif. Kalimat berisi gagasan utama = <strong>kalimat topik</strong>. Kalimat penjelas = <strong>kalimat pengembang</strong>.</p>
+    </div>
+
+    <h3>Syarat Paragraf yang Baik</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Kesatuan (Unity)</h4>
+        <p>Semua kalimat harus mengemukakan <em>satu tema yang jelas</em>. Tidak ada kalimat yang menyimpang dari topik.</p>
+      </div>
+      <div class="card">
+        <h4>Kepaduan (Koherensi)</h4>
+        <p>Antarkalimat saling terkait. Dapat dijalin dengan: kata tunjuk, kata perangkai, penggantian, pengulangan, penghilangan unsur terulang.</p>
+      </div>
+      <div class="card">
+        <h4>Teknik Pengembangan</h4>
+        <p>Ada metode/teknik yang digunakan untuk menjelaskan gagasan utama.</p>
+      </div>
+    </div>
+
+    <h3>Posisi Kalimat Topik = Jenis Paragraf</h3>
+    <table>
+      <thead>
+        <tr><th>Jenis</th><th>Posisi Kalimat Topik</th><th>Pola</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Deduktif</strong></td><td>Awal paragraf</td><td>Umum → Khusus</td></tr>
+        <tr><td><strong>Induktif</strong></td><td>Akhir paragraf</td><td>Khusus → Umum (Generalisasi di akhir)</td></tr>
+        <tr><td><strong>Deduktif-Induktif</strong></td><td>Awal dan akhir paragraf</td><td>Umum → Khusus → Umum</td></tr>
+        <tr><td><strong>Ineratif</strong></td><td>Tengah paragraf</td><td>Detail → Umum → Detail</td></tr>
+        <tr><td><strong>Deskriptif</strong></td><td>Semua kalimat</td><td>Setiap kalimat mengandung gagasan utama</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Jenis-Jenis Paragraf Berdasarkan Fungsi</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Narasi</h4>
+        <p>Menceritakan peristiwa/kejadian secara kronologis. Menggunakan keterangan waktu, kata peralihan.</p>
+      </div>
+      <div class="card">
+        <h4>Deskripsi</h4>
+        <p>Menggambarkan objek dengan melibatkan pancaindra. Bertujuan agar pembaca seolah-olah melihat/merasakan sendiri.</p>
+      </div>
+      <div class="card">
+        <h4>Eksposisi</h4>
+        <p>Memaparkan/menjelaskan informasi agar memperluas pengetahuan. Menjawab apa, siapa, di mana, kapan, mengapa, bagaimana.</p>
+      </div>
+      <div class="card">
+        <h4>Persuasi</h4>
+        <p>Membujuk/mengajak pembaca melakukan sesuatu. Menggunakan fakta secukupnya + kata ajakan + akhiran -lah.</p>
+      </div>
+      <div class="card">
+        <h4>Argumentasi</h4>
+        <p>Berisi rangkaian fakta untuk meyakinkan pembaca. Mengesampingkan emosi dan subjektivitas.</p>
+      </div>
+    </div>
+
+    <h3>11 Teknik Pengembangan Paragraf ⭐</h3>
+    <table>
+      <thead><tr><th>No.</th><th>Teknik</th><th>Penjelasan Singkat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Klasifikasi</strong></td><td>Mengelompokkan/mengklasifikasi masalah yang dikemukakan.</td></tr>
+        <tr><td>2</td><td><strong>Definisi</strong></td><td>Memberikan definisi atau pengertian terhadap masalah yang dibahas.</td></tr>
+        <tr><td>3</td><td><strong>Analogi</strong></td><td>Menyamakan dua hal yang berbeda untuk memperjelas gagasan. (Digunakan untuk memperjelas hal yang belum dikenal.)</td></tr>
+        <tr><td>4</td><td><strong>Contoh/Ilustrasi</strong></td><td>Memberikan beberapa contoh sebagai penjelas gagasan abstrak/umum.</td></tr>
+        <tr><td>5</td><td><strong>Fakta</strong></td><td>Menyertakan fakta/bukti-bukti untuk memperkuat pendapat.</td></tr>
+        <tr><td>6</td><td><strong>Klimaks & Antiklimaks</strong></td><td>Klimaks: dari yang paling rendah ke yang paling tinggi. Antiklimaks: sebaliknya.</td></tr>
+        <tr><td>7</td><td><strong>Sudut Pandang</strong></td><td>Menggambarkan sesuatu dari posisi/sudut pandang tertentu (orang 1, 2, 3, atau bentuk di-).</td></tr>
+        <tr><td>8</td><td><strong>Perbandingan/Pertentangan</strong></td><td>Menunjukkan kesamaan atau perbedaan antara dua objek/gagasan.</td></tr>
+        <tr><td>9</td><td><strong>Proses</strong></td><td>Menjelaskan urutan tindakan/kejadian secara kronologis untuk menciptakan sesuatu.</td></tr>
+        <tr><td>10</td><td><strong>Sebab-Akibat</strong></td><td>Sebab sebagai gagasan utama, akibat sebagai pengembang — atau sebaliknya.</td></tr>
+        <tr><td>11</td><td><strong>Umum-Khusus</strong></td><td>Umum-Khusus (deduktif) atau Khusus-Umum (induktif) — cara paling umum mengembangkan paragraf.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-icon">📏</div>
+      <div class="callout-body"><p><strong>Jumlah kata dalam paragraf:</strong> Antara <strong>30–100 kata</strong>. Jika melebihi 100 kata, sebaiknya dibuat menjadi dua paragraf.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== TUGAS 1 ===================== -->
+  <section class="section" id="tugas1">
+    <div class="pertemuan-badge">✅ Tugas 1</div>
+    <div class="section-label">Jawaban Tugas</div>
+    <h2 class="section-title">Latihan Kalimat Efektif</h2>
+
+    <!-- SOAL BOX -->
+    <div class="soal-box">
+      <div class="soal-box-header">
+        <span class="soal-icon">📋</span>
+        <h4>Instruksi Tugas</h4>
+      </div>
+      <p><strong style="color:var(--text)">Ubahlah kalimat-kalimat berikut ini sehingga menjadi kalimat-kalimat yang efektif.</strong></p>
+      <ol>
+        <li>Untuk penyusunan laporan yang lengkap ini memerlukan waktu yang cukup lama.</li>
+        <li>Dari hasil penelitian di laboratorium membuktikan bahwa serum ini tidak berbahaya.</li>
+        <li>Semua lapisan masyarakat diharapkan ikut berpartisipasi sesuai dengan bidangnya masing-masing. Agar pembangunan yang sedang dilaksanakan dapat berhasil dengan baik.</li>
+        <li>Peningkatan mutu dan disiplin pegawai dapat dilakukan dengan
+          <div class="soal-sub">(a) menyediakan sarana kerja yang memadai,</div>
+          <div class="soal-sub">(b) memberi contoh atau teladan oleh atasan, dan</div>
+          <div class="soal-sub">(c) penciptaan suasana kerja yang menyenangkan.</div>
+        </li>
+        <li>Kegiatan di penerbit meliputi penyiapan naskah, mencetak buram, dan contoh cetak diedarkan.</li>
+        <li>"Acara selanjutnya adalah sambutan Ketua Panitia Penyelenggara, yang akan disampaikan oleh Bapak Sunarya. Waktu dan tempat kami persilakan."</li>
+        <li>Meskipun perusahaan itu belum terkenal, tetapi produksinya banyak dibutuhkan orang.</li>
+        <li>Ia dengan segera mengubah rencananya setelah ia bertemu denganku.</li>
+        <li>Ia bukan lupa, tetapi abai.</li>
+        <li>Ia bukan mahasiswa, tetapi dosen.</li>
+      </ol>
+    </div>
+
+    <!-- VERIFIKASI EYD -->
+    <div class="eyd-verified-banner">
+      <span class="eyd-icon">✅</span>
+      <div class="eyd-text">
+        <strong>Terverifikasi — EYD Edisi V (2022)</strong>
+        <p>Seluruh analisis dan koreksi kalimat dalam tugas ini telah disesuaikan dengan kaidah <strong style="color:var(--green)">Ejaan Bahasa Indonesia yang Disempurnakan Edisi V</strong> berdasarkan Keputusan Kepala Badan Pengembangan dan Pembinaan Bahasa Nomor 0424/I/BS.00.01/2022, berlaku sejak 16 Agustus 2022.</p>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">1</span>
+        <h4>Subjek didahului kata depan "untuk"</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "<strong>Untuk</strong> penyusunan laporan yang lengkap ini <strong>memerlukan</strong> waktu yang cukup lama."</div>
+        <div class="corrected-text">✅ Penyusunan laporan yang lengkap ini memerlukan waktu yang cukup lama.</div>
+        <div class="reason"><strong>Alasan:</strong> Kata "untuk" di awal kalimat menjadikan frasa tersebut keterangan, bukan subjek, sehingga kalimat tidak bersubjek. Hapus "untuk" agar "penyusunan laporan…" berfungsi sebagai subjek.</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">2</span>
+        <h4>Subjek didahului kata depan "dari"</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "<strong>Dari</strong> hasil penelitian di laboratorium <strong>membuktikan</strong> bahwa serum ini tidak berbahaya."</div>
+        <div class="corrected-text">✅ Hasil penelitian di laboratorium membuktikan bahwa serum ini tidak berbahaya.</div>
+        <div class="reason"><strong>Alasan:</strong> Kata "dari" menjadikan frasa tersebut keterangan asal, bukan subjek. Predikat "membuktikan" tidak memiliki subjek yang jelas. Hapus "dari".</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">3</span>
+        <h4>Anak kalimat (dengan "agar") tidak boleh berdiri sendiri</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "…sesuai dengan bidangnya masing-masing. <strong>Agar</strong> pembangunan yang sedang dilaksanakan dapat berhasil dengan baik."</div>
+        <div class="corrected-text">✅ Semua lapisan masyarakat diharapkan ikut berpartisipasi sesuai dengan bidangnya masing-masing agar pembangunan yang sedang dilaksanakan dapat berhasil dengan baik.</div>
+        <div class="reason"><strong>Alasan:</strong> Kata "agar" adalah konjungsi subordinatif (penghubung intrakalimat). Anak kalimat yang diawali "agar" tidak dapat berdiri sendiri sebagai kalimat — harus digabungkan dengan induk kalimatnya.</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">4</span>
+        <h4>Kesalahan kesejajaran bentuk (paralelisme)</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ Poin (a) <strong>menyediakan</strong>, (b) <strong>memberi</strong>, (c) "<strong>penciptaan</strong>" suasana kerja…</div>
+        <div class="corrected-text">✅ (a) menyediakan sarana kerja yang memadai, (b) memberi contoh atau teladan oleh atasan, dan (c) <strong>menciptakan</strong> suasana kerja yang menyenangkan.</div>
+        <div class="reason"><strong>Alasan:</strong> Poin (a) dan (b) menggunakan bentuk kata kerja (menyediakan, memberi), maka poin (c) juga harus berbentuk kata kerja (menciptakan), bukan kata benda (penciptaan). Ini adalah prinsip kesejajaran/paralelisme.</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">5</span>
+        <h4>Kesalahan kesejajaran bentuk pada perincian</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "…meliputi <strong>penyiapan naskah</strong>, <strong>mencetak buram</strong>, dan <strong>contoh cetak diedarkan</strong>."</div>
+        <div class="corrected-text">✅ Kegiatan di penerbit meliputi <strong>penyiapan naskah, pencetakan buram, dan peredaran contoh cetak</strong>.</div>
+        <div class="reason"><strong>Alasan:</strong> Ketiga unsur perincian tidak sejajar (kata benda, kata kerja aktif, klausa pasif). Harus diseragamkan dalam bentuk yang sama — di sini menggunakan kata benda (nomina) semua.</div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">6</span>
+        <h4>Kalimat tidak logis — yang dipersilakan harusnya orang, bukan waktu dan tempat</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "<strong>Waktu dan tempat kami persilakan.</strong>"</div>
+        <div class="corrected-text">✅ Untuk itu, kami persilakan Bapak Sunarya untuk menyampaikan sambutannya.</div>
+        <div class="reason"><strong>Alasan:</strong> "Waktu dan tempat" adalah benda mati yang tidak bisa "dipersilakan". Yang dipersilakan haruslah orang (Bapak Sunarya). Kalimat ini melanggar logika bahasa.</div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">7</span>
+        <h4>Konjungsi ganda meskipun…tetapi</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "<strong>Meskipun</strong> perusahaan itu belum terkenal, <strong>tetapi</strong> produksinya banyak dibutuhkan orang."</div>
+        <div class="corrected-text">✅ (Pilih salah satu):<br>• Meskipun perusahaan itu belum terkenal, produksinya banyak dibutuhkan orang.<br>• Perusahaan itu belum terkenal, tetapi produksinya banyak dibutuhkan orang.</div>
+        <div class="reason"><strong>Alasan:</strong> Konjungsi ganda meskipun…tetapi tidak boleh digunakan bersamaan dalam satu kalimat. Pilih salah satu saja.</div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">8</span>
+        <h4>Pemborosan kata — pengulangan subjek tidak perlu</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "<strong>Ia</strong> dengan segera mengubah rencananya setelah <strong>ia</strong> bertemu denganku."</div>
+        <div class="corrected-text">✅ Ia dengan segera mengubah rencananya setelah bertemu denganku.</div>
+        <div class="reason"><strong>Alasan:</strong> Pengulangan kata "ia" yang kedua tidak diperlukan karena subjeknya sudah jelas dari induk kalimat. Ini termasuk penghilangan subjek ganda (kehematan).</div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">9</span>
+        <h4>Penggunaan "bukan" untuk kata sifat/kerja — harus "tidak"</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "Ia <strong>bukan</strong> lupa, <strong>tetapi</strong> abai."</div>
+        <div class="corrected-text">✅ Ia <strong>tidak</strong> lupa, tetapi abai.</div>
+        <div class="reason"><strong>Alasan:</strong> Kata "bukan" digunakan untuk menegasikan kata benda (nomina). Kata "lupa" dan "abai" adalah kata kerja/sifat, sehingga negasinya menggunakan "tidak". Pasangan "tidak" adalah "tetapi".</div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">10</span>
+        <h4>Pasangan "bukan" yang tepat adalah "melainkan"</h4>
+      </div>
+      <div class="task-body">
+        <div class="original-text">❌ "Ia <strong>bukan</strong> mahasiswa, <strong>tetapi</strong> dosen."</div>
+        <div class="corrected-text">✅ Ia bukan mahasiswa, <strong>melainkan</strong> dosen.</div>
+        <div class="reason"><strong>Alasan:</strong> Kata "tetapi" digunakan untuk pertentangan biasa. Pasangan yang tepat untuk "bukan" dalam konteks pengingkaran dan penggantian adalah "melainkan". Rumus: bukan + A + melainkan + B (penggantian langsung).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TUGAS 2 ===================== -->
+  <section class="section" id="tugas2">
+    <div class="pertemuan-badge">✅ Tugas 2</div>
+    <div class="section-label">Jawaban Tugas</div>
+    <h2 class="section-title">Latihan Teknik Pengembangan Paragraf</h2>
+
+    <!-- SOAL BOX -->
+    <div class="soal-box">
+      <div class="soal-box-header">
+        <span class="soal-icon">📋</span>
+        <h4>Instruksi Tugas</h4>
+      </div>
+      <p><strong style="color:var(--text)">Tentukan teknik pengembangan yang digunakan dalam paragraf-paragraf berikut.</strong></p>
+      <ol>
+        <li>Responden dalam penelitian ini selain dikelompokkan berdasarkan jenis kelaminnya, yaitu laki-laki dan perempuan, juga dikelompokkan berdasarkan usianya, yaitu usia di bawah 40 tahun dan di atas 40 tahun. Pengelompokan ini dimaksudkan untuk mengetahui unsur kelompok mana yang lebih dominan menilai bahwa penataan taman di sekitar rumah itu penting.</li>
+        <li>Para petani di daerah itu umumnya sangat rajin. Setiap pagi ketika beberapa pegawai kantor sedang berangkat kerja, para petani sudah bermandikan keringat di sawah-ladangnya masing-masing. Mereka bekerja sejak fajar hingga matahari terbenam.</li>
+        <li>Pembangunan PLTN mulai bermunculan sejak dekade 1960-an. Di Amerika Serikat, misalnya, pembangunan PLTN-nya dimulai sekitar tahun 1960. Disusul kemudian Jerman yang membangun fasilitas itu tahun 1961, dan di India, Asia, mulai membangun sejak 1968. Sejak itu, pemanfaatan nuklir sebagai sumber energi kian meluas.</li>
+        <li>Informasi adalah suatu pengertian tentang kenyataan, kejadian, atau gagasan yang diekspresikan dengan menggunakan lambang-lambang yang telah diketahui dan disepakati bersama. Ungkapan "lambang-lambang yang telah diketahui dan disepakati bersama" yang dimaksud dalam hal ini adalah bahasa.</li>
+        <li>Salam pembuka dalam surat-menyurat merupakan suatu bentuk tata krama penulis surat sebelum ia mulai berkomunikasi dengan penerima surat. Hal itu dapat diibaratkan sebagai ketukan pintu jika seseorang akan memasuki rumah orang lain. Baik salam pembuka maupun ketukan pintu, keduanya sama-sama merupakan tanda hormat sebelum seseorang mulai berkomunikasi dengan orang lain, apakah komunikasi itu dilakukan di dalam surat ataukah dilakukan di dalam rumah.</li>
+      </ol>
+    </div>
+
+    <!-- VERIFIKASI EYD -->
+    <div class="eyd-verified-banner">
+      <span class="eyd-icon">✅</span>
+      <div class="eyd-text">
+        <strong>Terverifikasi — EYD Edisi V (2022)</strong>
+        <p>Seluruh analisis teknik pengembangan paragraf dalam tugas ini telah disesuaikan dengan kaidah <strong style="color:var(--green)">Ejaan Bahasa Indonesia yang Disempurnakan Edisi V</strong> berdasarkan Keputusan Kepala Badan Pengembangan dan Pembinaan Bahasa Nomor 0424/I/BS.00.01/2022, berlaku sejak 16 Agustus 2022.</p>
+      </div>
+    </div>
+
+    <!-- P1 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">1</span>
+        <h4>Responden dikelompokkan berdasarkan jenis kelamin dan usia…</h4>
+      </div>
+      <div class="task-body">
+        <div class="answer-box">
+          <div class="answer-label">Teknik Pengembangan</div>
+          <p><strong>Klasifikasi</strong></p>
+        </div>
+        <div class="reason" style="margin-top:12px"><strong>Penjelasan:</strong> Paragraf membagi/mengelompokkan responden ke dalam kategori-kategori tertentu: berdasarkan <em>jenis kelamin</em> (laki-laki dan perempuan) dan <em>usia</em> (di bawah dan di atas 40 tahun). Ini adalah ciri khas teknik klasifikasi.</div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">2</span>
+        <h4>Para petani di daerah itu umumnya sangat rajin…</h4>
+      </div>
+      <div class="task-body">
+        <div class="answer-box">
+          <div class="answer-label">Teknik Pengembangan</div>
+          <p><strong>Ilustrasi / Contoh</strong></p>
+        </div>
+        <div class="reason" style="margin-top:12px"><strong>Penjelasan:</strong> Paragraf dimulai dengan pernyataan umum ("para petani sangat rajin"), lalu diikuti gambaran konkret/ilustrasi aktivitas mereka dari pagi hingga sore (bermandikan keringat, bekerja sejak fajar hingga matahari terbenam) untuk mendukung pernyataan tersebut.</div>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">3</span>
+        <h4>Pembangunan PLTN mulai bermunculan sejak dekade 1960-an…</h4>
+      </div>
+      <div class="task-body">
+        <div class="answer-box">
+          <div class="answer-label">Teknik Pengembangan</div>
+          <p><strong>Kronologi (Urutan Waktu / Proses)</strong></p>
+        </div>
+        <div class="reason" style="margin-top:12px"><strong>Penjelasan:</strong> Paragraf memaparkan perkembangan pembangunan PLTN secara urutan waktu: Amerika Serikat (1960) → Jerman (1961) → India (1968), kemudian diakhiri dengan simpulan perkembangannya. Penggunaan urutan waktu yang kronologis adalah ciri teknik kronologi/proses.</div>
+      </div>
+    </div>
+
+    <!-- P4 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">4</span>
+        <h4>Informasi adalah suatu pengertian tentang kenyataan…</h4>
+      </div>
+      <div class="task-body">
+        <div class="answer-box">
+          <div class="answer-label">Teknik Pengembangan</div>
+          <p><strong>Definisi</strong></p>
+        </div>
+        <div class="reason" style="margin-top:12px"><strong>Penjelasan:</strong> Paragraf menjelaskan pengertian "informasi" secara formal, lalu memperinci salah satu unsur dalam definisi tersebut ("lambang-lambang yang telah diketahui dan disepakati bersama" = bahasa). Ini adalah ciri teknik definisi.</div>
+      </div>
+    </div>
+
+    <!-- P5 -->
+    <div class="task-item">
+      <div class="task-header">
+        <span class="task-num">5</span>
+        <h4>Salam pembuka dalam surat-menyurat merupakan suatu bentuk tata krama…</h4>
+      </div>
+      <div class="task-body">
+        <div class="answer-box">
+          <div class="answer-label">Teknik Pengembangan</div>
+          <p><strong>Analogi</strong></p>
+        </div>
+        <div class="reason" style="margin-top:12px"><strong>Penjelasan:</strong> Paragraf menyamakan/menganalogikan <em>salam pembuka dalam surat</em> dengan <em>ketukan pintu saat memasuki rumah orang lain</em>, lalu menarik persamaan di antara keduanya sebagai bentuk tanda hormat. Penggunaan perbandingan dua hal berbeda untuk memperjelas gagasan adalah ciri khas teknik analogi.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== UTS 2025 ===================== -->
+  <section class="section" id="uts">
+    <div class="pertemuan-badge">⭐ UTS Tahun Lalu</div>
+    <div class="section-label">Ujian Tengah Semester</div>
+    <h2 class="section-title">Pembahasan UTS Bahasa Indonesia 2025</h2>
+
+    <div class="callout">
+      <div class="callout-icon">🎯</div>
+      <div class="callout-body"><p>Pelajari pola soal ini dengan baik — pola yang sama kemungkinan besar akan muncul di UTS kamu tahun ini. Perhatikan terutama soal kalimat efektif (No. 4) dan soal paragraf (No. 5).</p></div>
+    </div>
+
+    <!-- UTS 1 -->
+    <div class="uts-item">
+      <div class="uts-header">
+        <span class="uts-num">1</span>
+        <h4>Apa yang dimaksud dengan kedudukan bahasa Indonesia sebagai bahasa nasional? Bagaimana kaitannya dengan fungsinya sebagai alat pemersatu bangsa?</h4>
+      </div>
+      <div class="uts-body">
+        <div class="answer-box">
+          <div class="answer-label">Jawaban</div>
+          <p>Kedudukan bahasa Indonesia sebagai <strong>bahasa nasional</strong> berarti bahasa Indonesia berperan sebagai identitas dan simbol pemersatu seluruh rakyat Indonesia, yang diresmikan melalui <strong>Sumpah Pemuda pada 28 Oktober 1928</strong>. Dalam kedudukannya sebagai bahasa nasional, bahasa Indonesia memiliki empat fungsi: lambang kebanggaan nasional, lambang identitas nasional, <em>alat pemersatu bangsa</em>, dan alat perhubungan antarwarga, antardaerah, serta antarbudaya.</p>
+          <p>Kaitannya dengan fungsi <strong>alat pemersatu bangsa</strong>: Indonesia memiliki lebih dari 700 bahasa daerah dengan ratusan suku bangsa. Tanpa satu bahasa bersama, komunikasi antarwarga dari latar belakang berbeda akan terhambat. Bahasa Indonesia hadir sebagai jembatan — seorang warga Aceh dan warga Papua, meskipun memiliki bahasa ibu yang berbeda, tetap dapat berkomunikasi dan merasa sebagai satu bangsa melalui bahasa Indonesia.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- UTS 2 -->
+    <div class="uts-item">
+      <div class="uts-header">
+        <span class="uts-num">2</span>
+        <h4>Jelaskan beserta contoh apa yang dimaksud dengan "objektif" terkait karakteristik bahasa Indonesia ragam akademik!</h4>
+      </div>
+      <div class="uts-body">
+        <div class="answer-box">
+          <div class="answer-label">Jawaban</div>
+          <p><strong>Objektif</strong> dalam bahasa Indonesia ragam akademik berarti tulisan atau pernyataan didasarkan pada <strong>fakta, data, dan logika</strong> — bukan pada perasaan, emosi, atau opini pribadi penulis. Penulis tidak boleh memasukkan penilaian subjektif yang tidak didukung bukti.</p>
+          <div class="two-col">
+            <div class="card card-red">
+              <h4>❌ Tidak Objektif</h4>
+              <p><em>"Menurut saya, penelitian ini sangat menarik dan hasilnya sungguh luar biasa."</em></p>
+            </div>
+            <div class="card card-green">
+              <h4>✅ Objektif</h4>
+              <p><em>"Hasil penelitian menunjukkan korelasi positif antara variabel X dan Y dengan nilai r = 0,85, yang berarti hubungan keduanya tergolong kuat."</em></p>
+            </div>
+          </div>
+          <p>Versi objektif menghindari kata-kata seperti "saya rasa", "sangat menarik", atau "luar biasa" dan menggantinya dengan <strong>data konkret yang dapat diverifikasi</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- UTS 3 -->
+    <div class="uts-item">
+      <div class="uts-header">
+        <span class="uts-num">3</span>
+        <h4>Bagaimana penggunaan kata-kata berikut yang tepat? a. S-3 dan S3 &nbsp;&nbsp; b. di dan pada</h4>
+      </div>
+      <div class="uts-body">
+        <div class="answer-box">
+          <div class="answer-label">a. S-3 dan S3</div>
+          <p>Berdasarkan <strong>EYD Edisi V</strong>, tanda hubung digunakan untuk merangkaikan <em>huruf dan angka</em> (contoh dalam EYD: D-3, S-1). Maka:</p>
+          <ul>
+            <li><strong>S-3</strong> → <span class="tag" style="color:var(--green);border-color:var(--green)">✅ Benar</span> — digunakan untuk merujuk pada jenjang pendidikan Strata Tiga, karena "S" adalah huruf dan "3" adalah angka tingkatan → harus menggunakan tanda hubung.<br><em>Contoh: "Ia sedang menempuh program S-3 di Universitas Indonesia."</em></li>
+            <li><strong>S3</strong> (tanpa tanda hubung) → <span class="tag" style="color:var(--red);border-color:var(--red)">❌ Tidak tepat</span> — menurut EYD, gabungan huruf dan angka harus dirangkai dengan tanda hubung.</li>
+          </ul>
+        </div>
+        <div class="answer-box" style="margin-top:14px">
+          <div class="answer-label">b. di dan pada</div>
+          <table>
+            <thead><tr><th></th><th>di</th><th>pada</th></tr></thead>
+            <tbody>
+              <tr><td>Fungsi</td><td>Menunjukkan <strong>tempat/lokasi fisik</strong></td><td>Menunjukkan <strong>waktu</strong>, atau diletakkan sebelum kata benda non-tempat (orang, abstrak)</td></tr>
+              <tr><td>Contoh</td><td><em>di Jakarta, di kampus, di sini</em></td><td><em>pada tahun 2025, pada kesempatan ini, pada dosen tersebut</em></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:10px"><em>Rapat diadakan <strong>di</strong> Gedung Rektorat.</em> (lokasi fisik)<br>
+          <em>Rapat diadakan <strong>pada</strong> Senin pagi.</em> (waktu)<br>
+          <em>Masalah itu bergantung <strong>pada</strong> kebijakan pimpinan.</em> (abstrak/non-tempat)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- UTS 4 -->
+    <div class="uts-item">
+      <div class="uts-header">
+        <span class="uts-num">4</span>
+        <h4>Perbaikilah kesalahan dalam kalimat-kalimat berikut dalam DUA kalimat perbaikan.</h4>
+      </div>
+      <div class="uts-body">
+        <div class="answer-box">
+          <div class="answer-label">a. Konjungsi Ganda "karena…maka"</div>
+          <div class="original-text">❌ "<strong>Karena</strong> risiko yang digunakan adalah risiko kematian debitur dan satunya memprediksi kematian seseorang, <strong>maka</strong> penelitian ini menggunakan analisis survival aktuaria dan tabel mortalita…"</div>
+          <p><strong>Masalah:</strong> Konjungsi ganda <em>karena…maka</em> tidak boleh digunakan bersamaan.</p>
+          <div class="corrected-text">✅ <strong>Perbaikan 1</strong> (pertahankan "karena", hapus "maka"):<br>Karena risiko yang digunakan adalah risiko kematian debitur dan salah satunya memprediksi kematian seseorang, penelitian ini menggunakan analisis survival aktuaria dan tabel mortalita dalam mencari peluang kematian seseorang.</div>
+          <div class="corrected-text">✅ <strong>Perbaikan 2</strong> (hapus "karena", pertahankan "maka"):<br>Risiko yang digunakan adalah risiko kematian debitur dan salah satunya memprediksi kematian seseorang; maka dari itu, penelitian ini menggunakan analisis survival aktuaria dan tabel mortalita dalam mencari peluang kematian seseorang.</div>
+        </div>
+
+        <div class="answer-box" style="margin-top:14px">
+          <div class="answer-label">b. Pleonasme "seperti misalnya" + Kesalahan Ejaan</div>
+          <div class="original-text">❌ "…data survival, <strong>seperti misalnya</strong> data waktu bertahannya <strong>pasein</strong> dari awal <strong>pasein terjangkut</strong> penyakit hingga kematian…"</div>
+          <p><strong>Masalah:</strong> (1) <em>seperti misalnya</em> = pleonasme (sinonim berganda). (2) <em>pasein</em> → seharusnya <em>pasien</em>. (3) <em>terjangkut</em> → seharusnya <em>terjangkit</em>.</p>
+          <div class="corrected-text">✅ <strong>Perbaikan 1</strong> (gunakan "seperti" saja):<br>Analisis survival merupakan metode statistik yang digunakan untuk menganalisis suatu data survival, seperti data waktu bertahannya pasien dari awal pasien terjangkit penyakit hingga kematian dan kesembuhan pasien.</div>
+          <div class="corrected-text">✅ <strong>Perbaikan 2</strong> (gunakan "misalnya" saja):<br>Analisis survival merupakan metode statistik yang digunakan untuk menganalisis suatu data survival, misalnya data waktu bertahannya pasien dari awal pasien terjangkit penyakit hingga kematian dan kesembuhan pasien.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UTS 5 -->
+    <div class="uts-item">
+      <div class="uts-header">
+        <span class="uts-num">5</span>
+        <h4>Analisis paragraf dari kalimat-kalimat yang disusun (a–e)</h4>
+      </div>
+      <div class="uts-body">
+        <div class="card card-purple" style="margin-bottom:18px">
+          <h4>Kalimat Asli (diacak)</h4>
+          <p>(1) Sengketa perbatasan, seperti dengan Australia, Filipina, Malaysia, Papua Nugini, dan Timor Leste juga berpotensi besar terjadi di Indonesia.</p>
+          <p>(2) Sampai sekarang pun, Indonesia masih menjadi wilayah perebutan pengaruh oleh negara-negara besar, termasuk China dan Korea.</p>
+          <p>(3) Beberapa negara tercatat telah berusaha menguasai Indonesia, seperti Portugal, Belanda, Jepang, Amerika Serikat, dan Uni Soviet pada era Perang Dingin.</p>
+          <p>(4) Sejarah menunjukkan bahwa letak yang strategis membuat Indonesia diperebutkan oleh negara-negara besar untuk dijadikan sebagai koloni sejak dahulu.</p>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-label">a. Urutan Kalimat yang Padu</div>
+          <p><strong>Urutan: (4) → (3) → (1) → (2)</strong></p>
+          <p><em>Alasan:</em> Kalimat (4) memberikan pernyataan umum/kesimpulan historis sebagai kalimat topik. Kalimat (3) memberi contoh historis di masa lalu. Kalimat (1) beralih ke potensi masa kini (sengketa). Kalimat (2) menegaskan kondisi hingga saat ini → alur kronologis dari masa lalu ke masa kini.</p>
+          <div class="card" style="margin-top:12px;font-size:0.88rem;font-style:italic">
+            <p>Sejarah menunjukkan bahwa letak yang strategis membuat Indonesia diperebutkan oleh negara-negara besar untuk dijadikan sebagai koloni sejak dahulu. Beberapa negara tercatat telah berusaha menguasai Indonesia, seperti Portugal, Belanda, Jepang, Amerika Serikat, dan Uni Soviet pada era Perang Dingin. Sengketa perbatasan, seperti dengan Australia, Filipina, Malaysia, Papua Nugini, dan Timor Leste juga berpotensi besar terjadi di Indonesia. Sampai sekarang pun, Indonesia masih menjadi wilayah perebutan pengaruh oleh negara-negara besar, termasuk China dan Korea.</p>
+          </div>
+        </div>
+
+        <div class="answer-box" style="margin-top:12px">
+          <div class="answer-label">b. Kalimat Topik</div>
+          <p><strong>Kalimat (4):</strong> <em>"Sejarah menunjukkan bahwa letak yang strategis membuat Indonesia diperebutkan oleh negara-negara besar untuk dijadikan sebagai koloni sejak dahulu."</em></p>
+          <p>Ini adalah kalimat topik karena memuat gagasan utama yang bersifat umum/menyeluruh tentang kerentanan Indonesia terhadap perebutan negara besar.</p>
+        </div>
+
+        <div class="answer-box" style="margin-top:12px">
+          <div class="answer-label">c. Kalimat Pengembang</div>
+          <p><strong>Kalimat (3), (1), dan (2)</strong> — ketiganya menjelaskan dan merinci pernyataan topik dengan contoh konkret negara-negara yang memperebutkan/mempengaruhi Indonesia.</p>
+        </div>
+
+        <div class="answer-box" style="margin-top:12px">
+          <div class="answer-label">d. Jenis Paragraf</div>
+          <p><strong>Paragraf Deduktif</strong> — kalimat topik berada di awal paragraf (kalimat 4 yang dipindahkan ke posisi pertama), diikuti kalimat-kalimat penjelas.</p>
+        </div>
+
+        <div class="answer-box" style="margin-top:12px">
+          <div class="answer-label">e. Teknik Pengembangan</div>
+          <p><strong>Teknik Contoh/Ilustrasi</strong> — gagasan utama (Indonesia diperebutkan negara-negara besar) dikembangkan dengan memberikan contoh-contoh negara konkret (Portugal, Belanda, Jepang, Australia, Filipina, China, Korea).</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('.section, .page-hero');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.id;
+        if (id) {
+          const active = document.querySelector(`nav a[href="#${id}"]`);
+          if (active) active.classList.add('active');
+        }
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
